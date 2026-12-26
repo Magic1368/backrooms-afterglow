@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <title>后室 · 余光 | Backrooms Afterglow</title>
-<meta name="description" content="穿过黄厅、渗水车库、蒸汽管廊和变电站，搭上空置办公室的电梯，进入午夜旅馆。录制脚步引开追逐者，在不断换位的走廊中寻找出口。">
+<meta name="description" content="切换第一人称与第三人称视角，穿过黄厅、渗水车库、蒸汽管廊和变电站，搭上空置办公室的电梯，进入午夜旅馆。录制脚步引开追逐者，在不断换位的走廊中寻找出口。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="后室 · 余光 | Backrooms Afterglow">
-<meta property="og:description" content="穿过黄厅、渗水车库、蒸汽管廊和变电站，搭上空置办公室的电梯，进入午夜旅馆。录制脚步引开追逐者，在不断换位的走廊中寻找出口。">
+<meta property="og:description" content="切换第一人称与第三人称视角，穿过黄厅、渗水车库、蒸汽管廊和变电站，搭上空置办公室的电梯，进入午夜旅馆。录制脚步引开追逐者，在不断换位的走廊中寻找出口。">
 <link rel="icon" href="./tape.svg" type="image/svg+xml">
-<link rel="preload" as="script" href="assets/tape13-7a3e6193d7.js">
+<link rel="preload" as="script" href="assets/tape14-ae3659465c.js">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#15150e">
 <!-- Third-party assets embedded locally:
@@ -275,6 +275,37 @@ h2{font:500 clamp(24px,3.7vmin,42px) "Microsoft YaHei";letter-spacing:.12em;marg
 @media(orientation:portrait) and (max-width:690px){#desk13{flex-direction:column;text-align:center}#clockface13{width:min(50vw,32vh)}#hud .actions:has(#hotel:not([hidden])) #entry{grid-column:auto}}
 @media(max-height:480px){#hud .actions:has(#hotel:not([hidden])){display:grid;grid-template-columns:1fr 1fr;gap:5px;width:44vw}#hud .actions .stamp{display:none}#hud footer>div:first-child{max-width:44vw}#hud .actions button{padding:9px 3px;font-size:11px}#hud .actions svg{display:none}}
 
+#camera14,#angle14{border:1px solid #f7e4bf63;border-radius:3px;gap:8px;font:500 13px "Microsoft YaHei",sans-serif;letter-spacing:.06em;color:#ffefc4;background:#15171387;white-space:nowrap}
+#camera14 svg,#angle14 svg{width:18px;height:18px;stroke-width:1.68}
+#camera14 kbd,#angle14 kbd{border:1px solid #edd9a56b;border-radius:2px;font:13px Consolas,monospace;padding:1px 4px}
+#camera14[aria-pressed=true],#angle14[aria-pressed=true]{background:#382d17c7;color:#ffda8c;border-color:#e9ca7ab0}
+#angle14{padding:.43em .62em;position:absolute;right:3.65%;top:15.4%;pointer-events:auto;touch-action:manipulation;font-size:clamp(11px,1.31vmin,15px)}
+#angle14 svg{width:1.32em;height:1.32em}
+@media(pointer:fine){#angle14{display:none}}
+@media(pointer:coarse){
+    #camera14 kbd,#angle14 kbd{display:none}
+    #angle14{top:10.45%;right:calc(4% + 250px);font-size:12px;height:36px}
+}
+@media(pointer:coarse) and (max-width:760px){
+    #angle14{right:3.65%;top:calc(26% + 43px);height:33px;gap:4px}
+}
+@media(pointer:coarse) and (max-width:760px) and (orientation:landscape){
+    #angle14{top:10.45%;right:calc(4% + 244px);height:35px}
+    #angle14 span{display:none}
+}
+@media(pointer:coarse) and (max-width:480px) and (orientation:portrait){
+    #angle14{top:calc(4.7vh + 49px);right:4%;width:113px;height:33px}
+    #finder #outage{top:calc(4.7vh + 180px)}
+    #finder #threat{top:calc(4.7vh + 202px)}
+}
+@media(max-width:800px){#camera14{font-size:11px;padding:7px;gap:5px}#camera14 kbd{display:none}#hud #phones span{display:none}}
+@media(max-width:535px){#hud .tag{font-size:8px}#hud .icons{gap:1px}#hud .icons button{padding:5px}#hud .icons svg{width:17px;height:17px}#hud #again{font-size:10px}#hud .tag .mark{display:none}}
+@media(max-width:390px){#hud:has(#again:not([hidden])) .tag{display:none}#hud header{justify-content:space-between}#hud .icons{margin-left:auto}}
+@media(min-width:900px){.third14 #hud #hint{max-width:min(68vw,850px)}}
+.third14 #hud:has(#again[hidden]):has(#hotel:not([hidden])){cursor:grab}
+.third14 #hud:has(#again[hidden]):active{cursor:grabbing}
+@media(pointer:coarse) and (orientation:landscape){#angle14{top:10.45%;right:calc(4% + 250px)}#finder #threat:not(:empty){top:1.15%}}
+
 #boot{background:radial-gradient(ellipse at 50% 0,#2b2919,#12120d 75%)}
 #spooling{width:min(310px,78vw);display:grid;gap:17px}
 #spooling strong{display:flex;align-items:center;font-weight:500;justify-content:space-between;letter-spacing:.24em;font-size:17px}
@@ -288,11 +319,12 @@ h2{font:500 clamp(24px,3.7vmin,42px) "Microsoft YaHei";letter-spacing:.12em;marg
 #spooling output{font:13px Consolas,monospace}
 #boot a{color:#ffda90;display:block;margin:20px;padding:12px}
 </style></head>
-<body><canvas id="world" aria-label="后室第一人称场景" tabindex="-1"></canvas>
+<body><canvas id="world" aria-label="后室探索场景" tabindex="-1"></canvas>
 <div id="stick"><div id="knob"></div></div>
 <main id="hud">
 <header><div class="tag"><span class="mark"><i></i><i></i><i></i></span><span id="zoneTag">BACKROOMS　/　LEVEL 0</span></div>
 <div class="icons"><button id="again" hidden>重新开始</button>
+<button id="camera14" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M6.5 18c.4-3.5 2.3-5 5.5-5s5.1 1.5 5.5 5M3 8V3h5m8 0h5v5M3 16v5h5m8 0h5v-5"/></svg><span>第一人称</span><kbd>V</kbd></button>
 <button id="phones" aria-controls="ears11" aria-expanded="false" title="怪物脚步 · 音量与试听" aria-label="怪物脚步音量与试听"><svg viewBox="0 0 24 24"><path d="M3 15v-3a9 9 0 0 1 18 0v3M3 15q0-1 1-1h3v7H5q-2 0-2-2Zm18 0q0-1-1-1h-3v7h2q2 0 2-2Z"/></svg><span>脚步试听</span></button>
 <button id="sound" title="关闭声音" aria-label="关闭声音"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path id="vol" d="M16 9q3 3 0 6M19 6q6 6 0 12"/><path id="quiet" d="m16 9 6 6m0-6-6 6"/></svg></button>
 <button id="full" aria-label="切换全屏" title="切换全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M4 15v5h5M15 20h5v-5"/></svg></button>
@@ -302,18 +334,19 @@ h2{font:500 clamp(24px,3.7vmin,42px) "Microsoft YaHei";letter-spacing:.12em;marg
   <input type="range" id="gain11" min="0" max="160" step="5" value="100">
   <div><span id="where11" aria-live="polite">建议佩戴立体声耳机</span><button id="test11">试听</button></div>
 </section>
-<footer><div><div id="episode">午夜旅馆　 /　 TAPE 13</div><h1 id="title">后室 · 余光</h1><p id="story">录下三处异常信号，用找回的密码启动电梯。</p><p id="hint">WASD 移动　·　鼠标转头　·　Esc 暂停</p></div>
+<footer><div><div id="episode">午夜旅馆　 /　 TAPE 14</div><h1 id="title">后室 · 余光</h1><p id="story">录下三处异常信号，用找回的密码启动电梯。</p><p id="hint">WASD 移动　·　鼠标转头　·　Esc 暂停</p></div>
 <div class="actions"><div class="stamp" id="stamp">LEVEL 0　/　自由探索</div><button id="entry"><span id="label">开始探索</span><svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><button id="lower">直达一层 · 车库　↗</button><button id="plant">直达二层 · 管廊　↗</button><button id="station">直达三层 · 变电站　↗</button><button id="office">直达四层 · 办公室　↗</button><button id="hotel">直达五层 · 旅馆　↗</button></div></footer>
 </main>
 <section id="finder" hidden>
     <div id="osd"><span id="lamp"></span><span id="format">SP</span> <span id="timecode"></span><span id="current"></span></div>
+    <button id="angle14" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M6.5 18c.4-3.5 2.3-5 5.5-5s5.1 1.5 5.5 5M3 8V3h5m8 0h5v5M3 16v5h5m8 0h5v-5"/></svg><span>第一人称</span><kbd>V</kbd></button>
     <div id="log"></div><div id="outage" hidden></div>
     <div id="marker"><i></i></div>
     <div id="heading" hidden><div id="compass">↑</div><span id="way"></span><div id="bars"></div></div>
     <div id="task"><div id="notice"></div><div id="hold" hidden><i></i></div></div>
     <div id="riskInfo" hidden></div><div id="threat"></div>
     <div id="vitals"><span id="stance"></span><div id="breath" hidden><i></i></div></div>
-    <div id="legend">Q 信号　 M 地图　 N 小地图　 F 手电　 H 找柜　 C 蹲行　 G 诱饵　 B 录音　 P 暂停</div>
+    <div id="legend">V 视角　 Q 信号　 M 地图　 N 小地图　 F 手电　 H 找柜　 C 蹲行　 G 诱饵　 B 录音　 P 暂停</div>
 </section>
 <div id="mobile"><button id="pause">Ⅱ</button><button id="plan">地图</button><button id="shelter">H</button><button id="lure">诱饵</button><button id="cut10" hidden>断电</button><button id="duck">蹲行</button><button id="run7">冲刺</button><button id="torch">手电</button><button id="receiver">信号</button><button id="action">互动</button></div>
 <section id="chart" class="veil" hidden>
@@ -341,7 +374,7 @@ h2{font:500 clamp(24px,3.7vmin,42px) "Microsoft YaHei";letter-spacing:.12em;marg
   </div>
 </section>
 
-<div id="boot"><div id="spooling"><strong>后室 · 余光<b>TAPE 13</b></strong><progress value="0" max="100" aria-label="场景加载进度"></progress><span><em style="font-style:normal">正在载入场景</em><output>0%</output></span><noscript>请启用 JavaScript 后刷新页面。</noscript></div></div>
+<div id="boot"><div id="spooling"><strong>后室 · 余光<b>TAPE 14</b></strong><progress value="0" max="100" aria-label="场景加载进度"></progress><span><em style="font-style:normal">正在载入场景</em><output>0%</output></span><noscript>请启用 JavaScript 后刷新页面。</noscript></div></div>
 <script>
 (async()=>{
   const boot=document.getElementById('boot'),meter=boot.querySelector('progress');
@@ -371,7 +404,7 @@ h2{font:500 clamp(24px,3.7vmin,42px) "Microsoft YaHei";letter-spacing:.12em;marg
     }));
     boot.querySelector('em').textContent='正在接通录像机…';
     const script=document.createElement('script');
-    script.src='assets/tape13-7a3e6193d7.js';
+    script.src='assets/tape14-ae3659465c.js';
     await new Promise((resolve,reject)=>{script.onload=resolve;script.onerror=reject;document.head.append(script)});
   }catch(err){
     console.error(err);
