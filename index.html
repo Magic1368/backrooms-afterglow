@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <title>后室 · 余光 | Backrooms Afterglow</title>
-<meta name="description" content="穿过黄厅、车库、蒸汽管廊和变电站，进入空置办公室。跟着小地图寻找线索，听脚步避开追逐者，拨响电话引开它。">
+<meta name="description" content="穿过黄厅、渗水车库、蒸汽管廊和变电站，搭上空置办公室的电梯，进入午夜旅馆。录制脚步引开追逐者，在不断换位的走廊中寻找出口。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="后室 · 余光 | Backrooms Afterglow">
-<meta property="og:description" content="穿过黄厅、车库、蒸汽管廊和变电站，进入空置办公室。跟着小地图寻找线索，听脚步避开追逐者，拨响电话引开它。">
+<meta property="og:description" content="穿过黄厅、渗水车库、蒸汽管廊和变电站，搭上空置办公室的电梯，进入午夜旅馆。录制脚步引开追逐者，在不断换位的走廊中寻找出口。">
 <link rel="icon" href="./tape.svg" type="image/svg+xml">
-<link rel="preload" as="script" href="assets/tape12-98e5f07e1d.js">
+<link rel="preload" as="script" href="assets/tape13-7a3e6193d7.js">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#15150e">
 <!-- Third-party assets embedded locally:
@@ -116,15 +116,15 @@ h2{font:500 clamp(24px,3.7vmin,42px) "Microsoft YaHei";letter-spacing:.12em;marg
 @media(max-height:480px){#hud{padding:14px 4vw}#again{font-size:11px}#entry{font-size:12px}.tag{font-size:10px;letter-spacing:.075em}.icons,.actions{gap:4px}.icons button{padding:6px}#hud footer p{max-width:66vw}#hint{letter-spacing:0}}
 @media(max-width:480px){.tag{font-size:9px;letter-spacing:.03em}.mark{display:none}.icons{gap:1px}.icons button{padding:4px}#hud header{gap:1px}#again{font-size:11px}#hud footer p{max-width:92vw}}
 
-:is(#lower,#plant,#station,#office){border:1px solid #e4d6aa7d;background:#18170f88;width:100%;padding:11px 12px;font-size:clamp(12px,1.53vmin,17px);color:#fff0ca;border-radius:3px}
-:is(#lower,#plant,#station,#office):hover{background:#493c29cc}
+:is(#lower,#plant,#station,#office,#hotel){border:1px solid #e4d6aa7d;background:#18170f88;width:100%;padding:11px 12px;font-size:clamp(12px,1.53vmin,17px);color:#fff0ca;border-radius:3px}
+:is(#lower,#plant,#station,#office,#hotel):hover{background:#493c29cc}
 #riskInfo{position:absolute;left:50%;top:64%;transform:translateX(-50%);max-width:92vw;padding:.59em 1.26em;color:#ffdda4;background:#121411ca;font:500 1.13em "Microsoft YaHei";text-align:center;white-space:nowrap}
 #riskInfo:after{content:"";position:absolute;inset:auto 0 0;height:3px;background:currentColor;transform-origin:left;transform:scaleX(var(--progress))}
 #riskInfo[data-mode=warn],#riskInfo[data-mode=approach]{background:#461910db;color:#ffc5ab}
 #riskInfo[data-mode=safe]{color:#b6f2d4}
 #riskInfo[data-mode=cooldown]{font-size:.87em;left:3.65%;top:12%;transform:none;color:#eae6d7}
-@media(max-width:690px){.actions{flex-wrap:wrap}:is(#lower,#plant,#station,#office){width:auto}#riskInfo{font-size:11px;white-space:normal;width:max-content}#riskInfo[data-mode=cooldown]{top:20%}}
-@media(max-height:480px){#riskInfo{top:51%;font-size:11px}.actions{flex-wrap:nowrap}:is(#lower,#plant,#station,#office){padding:6px 9px}#hud footer p{max-width:61vw}}
+@media(max-width:690px){.actions{flex-wrap:wrap}:is(#lower,#plant,#station,#office,#hotel){width:auto}#riskInfo{font-size:11px;white-space:normal;width:max-content}#riskInfo[data-mode=cooldown]{top:20%}}
+@media(max-height:480px){#riskInfo{top:51%;font-size:11px}.actions{flex-wrap:nowrap}:is(#lower,#plant,#station,#office,#hotel){padding:6px 9px}#hud footer p{max-width:61vw}}
 @media(pointer:coarse){#mobile #lure{position:absolute;top:11%;right:111px}#mobile{left:auto}#riskInfo{top:55%}}
 
 #notice{white-space:pre-line}
@@ -218,6 +218,63 @@ h2{font:500 clamp(24px,3.7vmin,42px) "Microsoft YaHei";letter-spacing:.12em;marg
     #finder #legend{max-width:55vw;line-height:1.55}
 }
 
+/* Keep the transport controls attached to the same map as the cassette. */
+#finder{
+    --tapeTop:calc(var(--miniTop) + .705 * var(--miniWidth) + var(--miniBar) + 5px);
+    --tapeHeight:clamp(29px,3.7vmin,44px);
+}
+#finder[data-mini=fold]{--tapeTop:calc(var(--miniTop) + 36px)}
+#replay13{
+    --tapeInk:#e6debe;
+    position:absolute;top:var(--tapeTop);left:3.65%;height:var(--tapeHeight);width:var(--miniWidth);
+    pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+    gap:.62em;padding:0 .78em;white-space:nowrap;font:inherit;letter-spacing:.04em;
+    background:#12140fcd;color:#f6efd9;box-shadow:inset 0 0 0 1px #ede6c339,0 1px 5px #0003;
+}
+#finder[data-mini=fold] #replay13{width:auto;min-width:8em}
+#replay13:is(:hover,:active){box-shadow:inset 0 0 0 1px var(--tapeInk)}
+#replay13 svg{flex:none;width:1.42em;height:1.09em;color:var(--tapeInk)}
+#replay13 span{font:500 .95em "Microsoft YaHei",sans-serif}
+#replay13 em{font:600 1em Consolas,"Microsoft YaHei",monospace;color:var(--tapeInk);margin-left:auto;letter-spacing:0}
+#replay13 kbd{font:600 .94em Consolas,monospace;line-height:1;padding:.16em .35em;box-shadow:inset 0 0 0 1px #ece3c595}
+#replay13 i{position:absolute;bottom:0;left:0;width:100%;height:2px;background:var(--tapeInk);transform-origin:left}
+#replay13[data-mode=recording]{--tapeInk:#ff967e}
+#replay13[data-mode=ready]{--tapeInk:#9be4c9}
+#replay13:is([data-mode=delay],[data-mode=playing],[data-mode=spent]){--tapeInk:#ffb7ce}
+#finder #riskInfo[data-mode=cooldown],#finder[data-mini=fold] #riskInfo[data-mode=cooldown]{
+    top:calc(var(--tapeTop) + var(--tapeHeight) + 8px)
+}
+@media(pointer:coarse){
+    #finder{--tapeHeight:40px}
+}
+@media(max-width:690px),(max-height:525px){
+    #replay13{gap:5px;padding:0 7px;letter-spacing:0}
+    #replay13 em{font-size:.92em}
+}
+@media(max-height:390px) and (orientation:landscape){
+    #finder{--tapeHeight:34px}
+    #finder #riskInfo[data-mode=cooldown],#finder[data-mini=fold] #riskInfo[data-mode=cooldown]{
+        left:calc(3.65% + var(--miniWidth) + 6px);top:var(--tapeTop)
+    }
+}
+@media(pointer:coarse) and (max-height:350px) and (orientation:landscape){
+    body.live #stick{transform:scale(.75);transform-origin:left bottom;bottom:8%}
+}
+
+#time13{background:#0a0907a8;z-index:29}
+#desk13{background:linear-gradient(125deg,#35261cef,#1a1512f7);color:#f7dfb8;border:1px solid #b89e6b99;outline:1px solid #caa56570;outline-offset:-6px;padding:clamp(19px,4vh,36px);display:flex;align-items:center;gap:clamp(16px,3vw,39px);max-height:97vh;max-width:96vw;box-shadow:0 24px 64px #000a}
+#desk13 small{letter-spacing:.18em;color:#d0b27d;font:12px consolas,monospace}
+#desk13 h2{margin:.36em 0 .4em;font-size:clamp(22px,3vw,36px);letter-spacing:.12em}
+#clockface13{display:block;width:min(34vw,59vh,315px);border-radius:50%;box-shadow:0 6px 28px #000a}
+#clockmsg13{font-size:14px;max-width:295px;margin:10px 0 17px}
+#desk13 button{font-size:14px;border:1px solid #cbb5866b;background:#1e1a18;color:#e2ccad;min-height:40px;padding:8px 12px}
+#desk13 #verify13{background:#f2d59a;color:#211811}
+#desk13 button:focus-visible,#desk13 button:hover{border-color:#fff;color:white;background:#594430}
+#watch13{font:17px consolas,monospace;color:#ffd99d;letter-spacing:1px}
+.rot13{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+@media(orientation:portrait) and (max-width:690px){#desk13{flex-direction:column;text-align:center}#clockface13{width:min(50vw,32vh)}#hud .actions:has(#hotel:not([hidden])) #entry{grid-column:auto}}
+@media(max-height:480px){#hud .actions:has(#hotel:not([hidden])){display:grid;grid-template-columns:1fr 1fr;gap:5px;width:44vw}#hud .actions .stamp{display:none}#hud footer>div:first-child{max-width:44vw}#hud .actions button{padding:9px 3px;font-size:11px}#hud .actions svg{display:none}}
+
 #boot{background:radial-gradient(ellipse at 50% 0,#2b2919,#12120d 75%)}
 #spooling{width:min(310px,78vw);display:grid;gap:17px}
 #spooling strong{display:flex;align-items:center;font-weight:500;justify-content:space-between;letter-spacing:.24em;font-size:17px}
@@ -245,8 +302,8 @@ h2{font:500 clamp(24px,3.7vmin,42px) "Microsoft YaHei";letter-spacing:.12em;marg
   <input type="range" id="gain11" min="0" max="160" step="5" value="100">
   <div><span id="where11" aria-live="polite">建议佩戴立体声耳机</span><button id="test11">试听</button></div>
 </section>
-<footer><div><div id="episode">空置办公室　 /　 TAPE 12</div><h1 id="title">后室 · 余光</h1><p id="story">录下三处异常信号，用找回的密码启动电梯。</p><p id="hint">WASD 移动　·　鼠标转头　·　Esc 暂停</p></div>
-<div class="actions"><div class="stamp" id="stamp">LEVEL 0　/　自由探索</div><button id="entry"><span id="label">开始探索</span><svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><button id="lower">直达一层 · 车库　↗</button><button id="plant">直达二层 · 管廊　↗</button><button id="station">直达三层 · 变电站　↗</button><button id="office">直达四层 · 办公室　↗</button></div></footer>
+<footer><div><div id="episode">午夜旅馆　 /　 TAPE 13</div><h1 id="title">后室 · 余光</h1><p id="story">录下三处异常信号，用找回的密码启动电梯。</p><p id="hint">WASD 移动　·　鼠标转头　·　Esc 暂停</p></div>
+<div class="actions"><div class="stamp" id="stamp">LEVEL 0　/　自由探索</div><button id="entry"><span id="label">开始探索</span><svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><button id="lower">直达一层 · 车库　↗</button><button id="plant">直达二层 · 管廊　↗</button><button id="station">直达三层 · 变电站　↗</button><button id="office">直达四层 · 办公室　↗</button><button id="hotel">直达五层 · 旅馆　↗</button></div></footer>
 </main>
 <section id="finder" hidden>
     <div id="osd"><span id="lamp"></span><span id="format">SP</span> <span id="timecode"></span><span id="current"></span></div>
@@ -256,7 +313,7 @@ h2{font:500 clamp(24px,3.7vmin,42px) "Microsoft YaHei";letter-spacing:.12em;marg
     <div id="task"><div id="notice"></div><div id="hold" hidden><i></i></div></div>
     <div id="riskInfo" hidden></div><div id="threat"></div>
     <div id="vitals"><span id="stance"></span><div id="breath" hidden><i></i></div></div>
-    <div id="legend">Q 信号　 M 地图　 N 小地图　 F 手电　 H 找柜　 C 蹲行　 G 诱饵　 P 暂停</div>
+    <div id="legend">Q 信号　 M 地图　 N 小地图　 F 手电　 H 找柜　 C 蹲行　 G 诱饵　 B 录音　 P 暂停</div>
 </section>
 <div id="mobile"><button id="pause">Ⅱ</button><button id="plan">地图</button><button id="shelter">H</button><button id="lure">诱饵</button><button id="cut10" hidden>断电</button><button id="duck">蹲行</button><button id="run7">冲刺</button><button id="torch">手电</button><button id="receiver">信号</button><button id="action">互动</button></div>
 <section id="chart" class="veil" hidden>
@@ -273,12 +330,22 @@ h2{font:500 clamp(24px,3.7vmin,42px) "Microsoft YaHei";letter-spacing:.12em;marg
     <p id="feedback">按上方符号顺序输入密码</p>
     <div id="keys"></div><button id="leave">返回现场　Esc</button>
 </div></section>
+<section id="time13" class="veil" hidden>
+  <div id="desk13" role="dialog" aria-modal="true" aria-labelledby="title13">
+    <canvas id="clockface13" width="320" height="320"></canvas>
+    <div><small>05　 /　 NIGHT SERVICE</small><h2 id="title13">座钟校时</h2>
+      <div id="watch13"></div><p id="clockmsg13"></p>
+      <div class="rot13"><button id="hour13">1　转短针</button><button id="min13">2　转长针</button>
+       <button id="cancel13">返回</button><button id="verify13">确认校时</button></div>
+    </div>
+  </div>
+</section>
 
-<div id="boot"><div id="spooling"><strong>后室 · 余光<b>TAPE 12</b></strong><progress value="0" max="100" aria-label="场景加载进度"></progress><span><em style="font-style:normal">正在载入场景</em><output>0%</output></span><noscript>请启用 JavaScript 后刷新页面。</noscript></div></div>
+<div id="boot"><div id="spooling"><strong>后室 · 余光<b>TAPE 13</b></strong><progress value="0" max="100" aria-label="场景加载进度"></progress><span><em style="font-style:normal">正在载入场景</em><output>0%</output></span><noscript>请启用 JavaScript 后刷新页面。</noscript></div></div>
 <script>
 (async()=>{
   const boot=document.getElementById('boot'),meter=boot.querySelector('progress');
-  const assets=[["assets/carpet-normal-b59b74a4aa.jpg",4376244],["assets/carpet-6337d3ef1a.jpg",3818108],["assets/carpet-roughness-7e06b98f11.jpg",1856051],["assets/concrete-1a5ff668a6.jpg",654485],["assets/hall-light-0-1868f2efce.png",562462],["assets/station-light-1-0a3893ec47.png",479718],["assets/office-light-1-d734507558.png",429827],["assets/office-light-0-f1cf9f924f.png",389466],["assets/steam-light-0-ffc75a0280.png",334048],["assets/hall-light-1-8df896443f.png",326571],["assets/park-light-0-4cf93182b0.png",310450],["assets/steam-light-1-c19aee5499.png",300306],["assets/station-light-0-c94ec48ffd.png",290734],["assets/vent-0689046954.png",269736],["assets/park-light-1-affcadecc8.png",254216],["assets/tiles-99de5be3c7.jpg",164988],["assets/outlet-6cde0ce517.jpg",124379]],total=assets.reduce((n,[u,size])=>n+size,0);
+  const assets=[["assets/carpet-normal-b59b74a4aa.jpg",4376244],["assets/carpet-6337d3ef1a.jpg",3818108],["assets/carpet-roughness-7e06b98f11.jpg",1856051],["assets/concrete-1a5ff668a6.jpg",654485],["assets/hall-light-0-1868f2efce.png",562462],["assets/hotel-light-1-2de8fbb8f6.png",507967],["assets/station-light-1-0a3893ec47.png",479718],["assets/office-light-1-d734507558.png",429827],["assets/hotel-light-0-afd0660d99.png",427761],["assets/office-light-0-f1cf9f924f.png",389466],["assets/steam-light-0-ffc75a0280.png",334048],["assets/hall-light-1-8df896443f.png",326571],["assets/park-light-0-4cf93182b0.png",310450],["assets/steam-light-1-c19aee5499.png",300306],["assets/station-light-0-c94ec48ffd.png",290734],["assets/vent-0689046954.png",269736],["assets/park-light-1-affcadecc8.png",254216],["assets/tiles-99de5be3c7.jpg",164988],["assets/outlet-6cde0ce517.jpg",124379]],total=assets.reduce((n,[u,size])=>n+size,0);
   let loaded=0;
   try{
     const test=document.getElementById('world').getContext('webgl2',{alpha:false,antialias:false,depth:true,preserveDrawingBuffer:true,powerPreference:'high-performance'});
@@ -304,7 +371,7 @@ h2{font:500 clamp(24px,3.7vmin,42px) "Microsoft YaHei";letter-spacing:.12em;marg
     }));
     boot.querySelector('em').textContent='正在接通录像机…';
     const script=document.createElement('script');
-    script.src='assets/tape12-98e5f07e1d.js';
+    script.src='assets/tape13-7a3e6193d7.js';
     await new Promise((resolve,reject)=>{script.onload=resolve;script.onerror=reject;document.head.append(script)});
   }catch(err){
     console.error(err);
